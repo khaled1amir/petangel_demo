@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Angel® | Premium Dog Walking, Cat Sitting & Pet Care Since 1996</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+    // 1. Inject Watermark Overlay dynamically
+    const overlay = document.createElement("div");
+    overlay.className = "preview-watermark-overlay";
+    
+    // Generates watermark tiles across the viewport
+    for (let i = 0; i < 24; i++) {
+      const text = document.createElement("span");
+      text.innerText = "PREVIEW ONLY • CLIENT DEMO";
+      overlay.appendChild(text);
+    }
+    document.body.appendChild(overlay);
+
+    // 2. Disable Right-Click Context Menu
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    // 3. Block Keyboard Shortcuts (F12, Ctrl+U, Ctrl+Shift+I/J/C)
+    document.addEventListener("keydown", function (e) {
+      // F12 key
+      if (e.keyCode === 123) {
+        e.preventDefault();
+        return false;
+      }
+      
+      // Ctrl+U / Cmd+U (View Source)
+      if ((e.ctrlKey || e.metaKey) && e.keyCode === 85) {
+        e.preventDefault();
+        return false;
+      }
+
+      // Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C / Cmd+Option+I (Inspect Tools)
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        e.shiftKey &&
+        (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)
+      ) {
+        e.preventDefault();
+        return false;
+      }
+    });
+  });
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        angel: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            900: '#134e4a',
+                        },
+                        accent: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  /* Fullscreen repeating watermark overlay */
+  .preview-watermark-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none; /* Allows user to click buttons/links through the watermark */
+    z-index: 999999;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-around;
+    justify-content: space-around;
+    overflow: hidden;
+    opacity: 0.15; /* Adjust opacity for visibility */
+  }
+
+  .preview-watermark-overlay span {
+    font-family: Arial, sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    color: #000000;
+    transform: rotate(-30deg);
+    white-space: nowrap;
+    padding: 40px;
+    user-select: none;
+  }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased selection:bg-angel-500 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-angel-900 text-angel-100 px-4 py-2 text-xs md:text-sm font-medium">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
+            <div>
+                <span class="inline-flex items-center gap-1 text-emerald-400"><i class="fa-solid fa-leaf"></i> 100% Green Certified Business</span>
+                <span class="hidden md:inline mx-2">|</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-shield-halved text-angel-500"></i> Fully Bonded & Insured</span>
+            </div>
+            <div>
+                <i class="fa-solid fa-award text-accent-500"></i> Heavenly TLC Pet Care Since 1996
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-2xl bg-angel-500 text-white flex items-center justify-center text-2xl shadow-lg shadow-angel-500/30 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-paw"></i>
+                </div>
+                <div>
+                    <span class="text-2xl font-extrabold tracking-tight text-slate-900 block leading-none">Pet Angel<span class="text-angel-500">®</span></span>
+                    <span class="text-xs font-semibold text-slate-400 tracking-wider uppercase">Heavenly Pet TLC</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center gap-8 font-semibold text-slate-600 text-sm">
+                <a href="#about" class="hover:text-angel-600 transition-colors">About Us</a>
+                <a href="#services" class="hover:text-angel-600 transition-colors">Services</a>
+                <a href="#commitment" class="hover:text-angel-600 transition-colors">Our Standard</a>
+                <a href="#policies" class="hover:text-angel-600 transition-colors">Fees & Policies</a>
+                <a href="#testimonials" class="hover:text-angel-600 transition-colors">Testimonials</a>
+                <a href="#contact" class="hover:text-angel-600 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Action Call -->
+            <div class="hidden sm:flex items-center gap-4">
+                <a href="#contact" class="bg-angel-600 hover:bg-angel-700 text-white font-bold px-5 py-2.5 rounded-xl shadow-md shadow-angel-600/20 transition-all hover:shadow-lg hover:-translate-y-0.5 text-sm">
+                    Book Service
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-100 px-6 py-4 space-y-3">
+            <a href="#about" class="block text-slate-700 font-medium hover:text-angel-600">About Us</a>
+            <a href="#services" class="block text-slate-700 font-medium hover:text-angel-600">Services</a>
+            <a href="#commitment" class="block text-slate-700 font-medium hover:text-angel-600">Our Standard</a>
+            <a href="#policies" class="block text-slate-700 font-medium hover:text-angel-600">Fees & Policies</a>
+            <a href="#testimonials" class="block text-slate-700 font-medium hover:text-angel-600">Testimonials</a>
+            <a href="#contact" class="block text-slate-700 font-medium hover:text-angel-600">Contact</a>
+            <a href="#contact" class="block text-center bg-angel-600 text-white font-bold py-2.5 rounded-xl shadow-md">Book Service</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-b from-angel-50/60 to-white pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-angel-100 text-angel-800 text-xs font-bold tracking-wide uppercase">
+                        <i class="fa-solid fa-heart text-rose-500"></i> Serving Pets & Owners Since 1996
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                        Heavenly One-on-One <span class="text-angel-600 underline decoration-angel-500/30 decoration-wavy">TLC</span> for Your Pet.
+                    </h1>
+                    
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Professional dog walking, cat sitting, and specialized pet care. We guarantee 100% focused, distraction-free attention so you enjoy total peace of mind.
+                    </p>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contact" class="bg-angel-600 hover:bg-angel-700 text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg shadow-angel-600/30 transition-all hover:-translate-y-0.5 text-center">
+                            Request Free Consultation
+                        </a>
+                        <a href="#services" class="bg-white border border-slate-200 hover:border-slate-300 text-slate-700 font-bold text-base px-8 py-4 rounded-xl shadow-sm transition-all text-center">
+                            Explore Services
+                        </a>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="pt-8 border-t border-slate-200/80 grid grid-cols-3 gap-4 text-center">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">28+</div>
+                            <div class="text-xs text-slate-500 font-medium">Years Experience</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">100%</div>
+                            <div class="text-xs text-slate-500 font-medium">Focused Attention</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">Green</div>
+                            <div class="text-xs text-slate-500 font-medium">Emission-Free Power</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Card -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-white border-4 border-white">
+                            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&q=80&w=800" alt="Happy dog being walked" class="w-full h-96 object-cover">
+                            <div class="p-6 bg-white space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-slate-900">Vivianne Castaños</span>
+                                    <span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full font-semibold">Sole Proprietor</span>
+                                </div>
+                                <p class="text-xs text-slate-500 leading-relaxed">
+                                    "We treat your beloved pets as if they were our own, with dedicated, gentle, and reliable care."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Badge Overlay -->
+                        <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl p-4 shadow-xl border border-slate-100 hidden sm:flex items-center gap-3">
+                            <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-600 text-xl font-bold">
+                                <i class="fa-solid fa-shield-check"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-900">Bonded & Insured</p>
+                                <p class="text-[10px] text-slate-500">NAPPS & PSI Member</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Commitment Callout -->
+    <section id="commitment" class="py-16 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center space-y-4">
+                <span class="text-angel-500 font-bold text-sm tracking-wider uppercase">Our Uncompromising Safety Standard</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">100% Undivided Attention Guaranteed</h2>
+                <p class="text-slate-300 text-base leading-relaxed">
+                    While caring for your pets, Pet Angel® pet sitters <strong class="text-white">never smoke, wear earphones, talk on cellphones, or text</strong> during walks or care sessions. Your pet receives our complete, unwavering focus at all times.
+                </p>
+            </div>
+
+            <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-slate-800/60 p-6 rounded-2xl border border-slate-700/50 text-center">
+                    <div class="w-12 h-12 bg-rose-500/10 text-rose-400 rounded-xl flex items-center justify-center text-xl mx-auto mb-4">
+                        <i class="fa-solid fa-ban-smoke"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">Smoke-Free</h3>
+                    <p class="text-xs text-slate-400">Clean and safe environment for your pet's respiratory health.</p>
+                </div>
+
+                <div class="bg-slate-800/60 p-6 rounded-2xl border border-slate-700/50 text-center">
+                    <div class="w-12 h-12 bg-indigo-500/10 text-indigo-400 rounded-xl flex items-center justify-center text-xl mx-auto mb-4">
+                        <i class="fa-solid fa-headphone-slash"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">No Earphones</h3>
+                    <p class="text-xs text-slate-400">Full auditory awareness of surroundings during walks.</p>
+                </div>
+
+                <div class="bg-slate-800/60 p-6 rounded-2xl border border-slate-700/50 text-center">
+                    <div class="w-12 h-12 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center text-xl mx-auto mb-4">
+                        <i class="fa-solid fa-mobile-slash"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">No Phone Distractions</h3>
+                    <p class="text-xs text-slate-400">Zero texting or phone calls while handling your pet.</p>
+                </div>
+
+                <div class="bg-slate-800/60 p-6 rounded-2xl border border-slate-700/50 text-center">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center text-xl mx-auto mb-4">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">One-on-One TLC</h3>
+                    <p class="text-xs text-slate-400">Individualized affection tailored to your pet’s personality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-angel-600 font-bold text-sm tracking-wider uppercase">What We Offer</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Comprehensive Pet Services</h2>
+                <p class="text-slate-600">Tailored care designed to fit your busy lifestyle and give your pets heavenly comfort.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all border border-slate-100 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 bg-angel-50 text-angel-600 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-angel-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-dog"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Dog Walking</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Individual outdoor exercise, energetic playtime, fresh water refreshes, and loving companionship.
+                        </p>
+                        <ul class="space-y-2 text-xs font-semibold text-slate-500 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-angel-500"></i> Individual / Non-pack walks</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-angel-500"></i> Paws cleaned after walk</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-angel-500"></i> Fresh water replenishment</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center text-sm font-bold text-angel-600 hover:text-angel-700">Book Walk <i class="fa-solid fa-arrow-right ml-2 text-xs"></i></a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all border border-slate-100 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 bg-angel-50 text-angel-600 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-angel-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-cat"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Cat Sitting & In-Home Visits</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Stress-free in-home visits for felines and other pets. Daily feeding, litter cleaning, play, and TLC.
+                        </p>
+                        <ul class="space-y-2 text-xs font-semibold text-slate-500 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-angel-500"></i> Fresh feeding & water</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-angel-500"></i> Litter box maintenance</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-angel-500"></i> Mail & plant care included</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center text-sm font-bold text-angel-600 hover:text-angel-700">Book Sitting <i class="fa-solid fa-arrow-right ml-2 text-xs"></i></a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all border border-slate-100 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 bg-angel-50 text-angel-600 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-angel-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Pet Photography</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Capture timeless memories of your beloved companion with expert pet portrait photography sessions.
+                        </p>
+                        <ul class="space-y-2 text-xs font-semibold text-slate-500 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-angel-500"></i> Natural light outdoor/indoor</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-angel-500"></i> High-resolution digital photos</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-angel-500"></i> Gentle, patient photographer</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center text-sm font-bold text-angel-600 hover:text-angel-700">Inquire Photography <i class="fa-solid fa-arrow-right ml-2 text-xs"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Policies & Fees -->
+    <section id="policies" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-slate-50 rounded-3xl p-8 sm:p-12 border border-slate-200/80">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-angel-600">Transparent & Fair</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Rush Orders & Cancellation Policies</h2>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            We always aim to accommodate last-minute schedules whenever possible. To ensure fair allocation for all clients, please note our standard scheduling policies:
+                        </p>
+                        <div class="grid sm:grid-cols-2 gap-4 text-xs font-medium text-slate-700 pt-2">
+                            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                <p class="font-bold text-slate-900 mb-1"><i class="fa-solid fa-clock text-amber-500 mr-2"></i> Rush Fee</p>
+                                <p class="text-slate-500">Applied for requests made with less than 24-48 hours notice.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                <p class="font-bold text-slate-900 mb-1"><i class="fa-solid fa-calendar-xmark text-rose-500 mr-2"></i> Cancellation Fee</p>
+                                <p class="text-slate-500">Applied for cancellations received short notice prior to visit.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4 text-center">
+                        <div class="w-12 h-12 bg-angel-100 text-angel-700 rounded-full flex items-center justify-center text-xl mx-auto">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900">Become a Pet Angel® Sitter</h3>
+                        <p class="text-xs text-slate-500">
+                            Are you a passionate pet lover? We are always looking for responsible, dedicated individuals to join our pet care network.
+                        </p>
+                        <a href="#contact" class="inline-block bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-5 py-3 rounded-xl transition-colors">Apply to Join Our Team</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-angel-600 font-bold text-sm tracking-wider uppercase">Happy Clients & Paws</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">What Pet Parents Say</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 space-y-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm gap-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm italic">
+                            "Pet Angel® has been walking our golden retriever for over 3 years. Knowing they give 100% focused attention with no phones or distractions gives us total peace of mind!"
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100">
+                        <span class="font-bold text-slate-900 text-sm block">Sarah M.</span>
+                        <span class="text-xs text-slate-400">Dog Owner</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 space-y-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm gap-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm italic">
+                            "Vivianne and her team are absolute angels. My cats are extremely shy around strangers, but they warmed up right away. Highly professional service."
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100">
+                        <span class="font-bold text-slate-900 text-sm block">David L.</span>
+                        <span class="text-xs text-slate-400">Cat Parent</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 space-y-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm gap-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm italic">
+                            "Reliable, bonded, insured, and 100% green energy powered! Finding a pet service that matches my environmental values and loves my pet is incredible."
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100">
+                        <span class="font-bold text-slate-900 text-sm block">Elena R.</span>
+                        <span class="text-xs text-slate-400">Pet Owner</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Booking Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-angel-600 font-bold text-sm tracking-wider uppercase">Get In Touch</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Contact Pet Angel®</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Ready for heavenly care or interested in joining our team? Reach out today to schedule an initial consultation or apply to become a pet angel.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-angel-50 text-angel-600 rounded-xl flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-user text-base"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-semibold uppercase">Sole Proprietor</p>
+                                <p class="font-bold text-slate-800">Vivianne Castaños</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-angel-50 text-angel-600 rounded-xl flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-shield-halved text-base"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-semibold uppercase">Certifications & Memberships</p>
+                                <p class="text-sm font-semibold text-slate-800">Member of NAPPS & Pet Sitters International (PSI)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-leaf text-base"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-semibold uppercase">Green Business</p>
+                                <p class="text-sm font-semibold text-slate-800">100% Emission-Free Electricity</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notice Disclaimer -->
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-500">
+                        <i class="fa-solid fa-circle-info text-slate-400 mr-1"></i>
+                        <em>Not affiliated with Pet Angels LLC in South Jersey.</em>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-7 bg-slate-50 p-8 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm">
+                    <form onsubmit="event.preventDefault(); alert('Thank you for contacting Pet Angel®! We have received your submission and will get back to you shortly.');" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Your Name</label>
+                                <input type="text" name="name" required placeholder="Jane Doe" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-angel-500 bg-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Email Address</label>
+                                <input type="email" name="email" required placeholder="jane@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-angel-500 bg-white text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Phone Number</label>
+                                <input type="tel" name="phone" placeholder="(555) 000-0000" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-angel-500 bg-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Service Requested</label>
+                                <select name="service" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-angel-500 bg-white text-sm text-slate-700">
+                                    <option value="Dog Walking">Dog Walking</option>
+                                    <option value="Cat Sitting">Cat Sitting</option>
+                                    <option value="Pet Photography">Pet Photography</option>
+                                    <option value="Become a Pet Angel Sitter">Become a Pet Angel® Sitter</option>
+                                    <option value="General Inquiry">General Inquiry / Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Details & Message</label>
+                            <textarea name="message" rows="4" required placeholder="For service requests: Tell us about your pet and dates needed. For sitter applications: Share your pet care experience and availability." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-angel-500 bg-white text-sm"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-angel-600 hover:bg-angel-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-angel-600/30 transition-all text-sm">
+                            Submit Request / Application
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-angel-500 text-white flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-paw"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white tracking-tight">Pet Angel®</span>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-xs font-semibold">
+                    <a href="#about" class="hover:text-white transition-colors">About</a>
+                    <a href="#services" class="hover:text-white transition-colors">Services</a>
+                    <a href="#policies" class="hover:text-white transition-colors">Fees & Policies</a>
+                    <a href="#testimonials" class="hover:text-white transition-colors">Testimonials</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                </div>
+
+                <div class="text-xs text-slate-500">
+                    Bonded & Insured • NAPPS & PSI Certified
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 text-center text-xs space-y-2 text-slate-500">
+                <p>© 1996 - Present Pet Angel®. All Rights Reserved. Sole proprietor Vivianne Castaños.</p>
+                <p class="text-[11px]">Pet Angel® is a registered trademark. 100% Green Certified Business using emission-free power.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
